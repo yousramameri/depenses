@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestionnaire de dépenses</title>
+  <link rel="stylesheet" href="depenses.css">
+</head>
+<body>
+
+<div class="budget-app">
+
+  <header>
+    <h1>Gestionnaire de Dépenses</h1>
+  </header>
+
+  <!-- MOIS -->
+  <section class="month">
+    <label for="monthSelect">Mois :</label>
+    <select id="monthSelect">
+      <option>Janvier</option>
+      <option>Février</option>
+      <option>Mars</option>
+      <option>Avril</option>
+      <option>Mai</option>
+      <option>Juin</option>
+      <option>Juillet</option>
+      <option>Août</option>
+      <option>Septembre</option>
+      <option>Octobre</option>
+      <option>Novembre</option>
+      <option>Décembre</option>
+    </select>
+  </section>
+
+  <!-- SALAIRE -->
+  <section class="salary">
+    <label for="salaryInput">Salaire (DZD) :</label>
+    <input type="number" id="salaryInput" placeholder="Entrez votre salaire" />
+    <button id="setSalaryBtn">Valider</button>
+    <p>Solde restant : <span id="remaining">0</span></p>
+    <p id="errorMsg" style="color:red;"></p>
+  </section>
+
+  <!-- DÉPENSES -->
+  <section class="expenses">
+    <h2>Ajouter une dépense</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Catégorie</th>
+          <th>Montant (DZD)</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="expensesTable">
+        <tr>
+          <td>
+            <select class="category">
+              <option>Loisirs</option>
+              <option>Santé</option>
+              <option>Transport</option>
+              <option>Nourriture</option>
+              <option>Enfant</option>
+              <option>Économies</option>
+              <option>Factures</option>
+              <option>Autres</option>
+            </select>
+          </td>
+          <td><input type="number" class="amount" placeholder="0" /></td>
+          <td><button class="addBtn">Ajouter</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- BOUTON IMPRIMER -->
+  <section class="print-section">
+    <button id="printBtn">Imprimer le tableau</button>
+  </section>
+
+</div>
+
+<!-- JS -->
+<script>
+  let salary = 0;
+  let remaining = 0;
+
+  const salaryInput = document.getElementById('salaryInput');
+  const setSalaryBtn = document.getElementById('setSalaryBtn');
+  const remainingSpan = document.getElementById('remaining');
+  const expensesTable = document.getElementById('expensesTable');
+  const errorMsg = document.getElementById('errorMsg');
+  const printBtn = document.getElementById('printBtn');
+
+  // Valider le salaire
+  setSalaryBtn.addEventListener('click', function() {
+    salary = parseFloat(salaryInput.value) || 0;
+    remaining = salary;
+    remainingSpan.textContent = remaining.toLocaleString() + " DZD";
+    errorMsg.textContent = "";
+  });
+
+  // Ajouter une dépense
+  expensesTable.addEventListener('click', function(e) {
+    if (e.target.classList.contains('addBtn')) {
+      const row = e.target.closest('tr');
+      const category = row.querySelector('.category').value;
+      const amount = parseFloat(row.querySelector('.amount').value) || 0;
+
+      if (amount <= 0) {
+        errorMsg.textContent = "Le montant doit être supérieur à 0 DZD.";
+        return;
+      }
+
+      if (amount > remaining) {
+        errorMsg.textContent = "Erreur : le montant dépasse le solde restant !";
+        return;
+      }
+
+      errorMsg.textContent = "";
+
+      remaining -= amount;
+      remainingSpan.textContent = remaining.toLocaleString() + " DZD";
+
+      // Créer une nouvelle ligne de dépense
+      const newRow = document.createElement('tr');
+      newRow.innerHTML = `
+        <td>${category}</td>
+        <td>${amount.toLocaleString()} DZD</td>
+        <td><button class="deleteBtn">Supprimer</button></td>
+      `;
+      expensesTable.appendChild(newRow);
+
+      row.querySelector('.amount').value = '';
+    }
+
+    // Supprimer une dépense
+    if (e.target.classList.contains('deleteBtn')) {
+      const row = e.target.closest('tr');
+      const amount = parseFloat(row.children[1].textContent.replace(/\D/g,'')) || 0;
+      remaining += amount;
+      remainingSpan.textContent = remaining.toLocaleString() + " DZD";
+      row.remove();
+    }
+  });
+
+  // Bouton imprimer avec alerte paysage
+  printBtn.addEventListener('click', function() {
+    alert("Pour un meilleur rendu du PDF, choisissez le mode PAYSAGE dans les options d'impression !");
+    window.print();
+  });
+</script>
+
+</body>
+</html>

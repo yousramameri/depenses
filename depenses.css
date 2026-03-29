@@ -1,0 +1,157 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Montserrat:wght@600&display=swap');
+
+body {
+  font-family: 'Roboto', Arial, sans-serif;
+  background: linear-gradient(135deg, #f0f4f8, #8fbbed);
+  padding: 40px 20px;
+  color: #333;
+  min-height: 100vh;
+}
+
+
+.budget-app {
+  max-width: 900px;
+  margin: auto;
+  background: #bbb5b5cc; 
+  backdrop-filter: blur(5px);
+  padding: 30px 40px;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s;
+}
+
+.budget-app:hover {
+  transform: translateY(-5px);
+}
+
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2rem;
+  color: #1e4875;
+  letter-spacing: 1px;
+}
+
+/* Sections */
+.salary, .month, .expenses, .print-section {
+  margin-bottom: 25px;
+}
+
+/* Inputs et selects */
+.salary input, .month select, .expenses input, .expenses select {
+  padding: 10px 14px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.salary input:focus, .month select:focus, .expenses input:focus, .expenses select:focus {
+  border-color: #194675;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+/* Boutons */
+.salary button, .expenses button, #printBtn {
+  font-weight: 500;
+  font-size: 1rem;
+  border-radius: 10px;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.salary button {
+  padding: 10px 20px;
+  background-color: #1b4470;
+  color: #fff;
+  border: none;
+}
+
+.salary button:hover {
+  background-color: #0056b3;
+  transform: scale(1.05);
+}
+
+.expenses button {
+  padding: 8px 16px;
+  background-color: #2f3e9c;
+  color: #fff;
+  border: none;
+}
+
+.expenses button:hover {
+  background-color: #1e7e34;
+  transform: scale(1.05);
+}
+
+#printBtn {
+  padding: 12px 25px;
+  background-color: #ac2f10;
+  color: #fff;
+  border: none;
+}
+
+#printBtn:hover {
+  background-color: #e68900;
+  transform: scale(1.05);
+}
+
+/* Tableau des dépenses */
+.expenses table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+  margin-top: 15px;
+}
+
+.expenses th, .expenses td {
+  padding: 12px;
+  text-align: center;
+  border-radius: 8px;
+}
+
+.expenses th {
+  background-color: #f0f4f8;
+  font-weight: 600;
+}
+
+.expenses td {
+  background-color: #fafafa;
+  box-shadow: inset 0 0 3px rgba(0,0,0,0.05);
+}
+
+/* Messages d'erreur */
+#errorMsg {
+  font-weight: 500;
+  margin-top: 8px;
+  color: #d9534f;
+}
+
+/* Solde restant */
+.salary p span {
+  font-weight: 700;
+  color: #007bff;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .budget-app {
+    padding: 20px;
+  }
+
+  .salary input, .month select, .expenses input, .expenses select {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .salary button, .expenses button, #printBtn {
+    width: 100%;
+    margin-top: 10px;
+  }
+}
